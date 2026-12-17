@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zaara's Biryani</title>
+<meta name="claude:search" content="Landing page for Zaara's Biryani, a dum biryani restaurant in Chennai. Visitors read the story, browse the biryani and starters menu with rupee prices, and request a table through a reservation form. Warm dark spice-toned design with saffron-gold accents and a hand-drawn biryani plate. A restaurant website / food menu page." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* Layout idea: dark spice-toned single column, full-bleed bands, a saffron hero plate, cards on warm surfaces */
+  :root{
+    --bg:#1a0e12;
+    --surface:#231318;
+    --surface-2:#2d191f;
+    --ink:#f7ede1;
+    --muted:#cbab99;
+    --accent:#e8a33d;      /* saffron gold */
+    --accent-soft:#f3c475;
+    --chilli:#c6402f;      /* chilli red */
+    --mint:#9bbf7e;
+    --line:rgba(232,163,61,.18);
+    --shadow:0 24px 60px -24px rgba(0,0,0,.7);
+    --maxw:1120px;
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(198,64,47,.18), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(232,163,61,.10), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Mukta",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    font-weight:400;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance;margin:0}
+  p{margin:0}
+  a{color:inherit}
+  img{max-width:100%}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;
+    display:inline-flex;align-items:center;gap:.6em;
+  }
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--accent);opacity:.7}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:.5em;
+    font-family:"Mukta";font-weight:600;font-size:.95rem;letter-spacing:.01em;
+    padding:.8em 1.5em;border-radius:999px;border:1px solid transparent;
+    cursor:pointer;text-decoration:none;transition:transform .15s ease,background .2s ease,color .2s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--accent);color:#2a160a}
+  .btn-primary:hover{background:var(--accent-soft)}
+  .btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent-soft)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(26,14,18,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;max-width:var(--maxw);margin:0 auto}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand .mark{width:38px;height:38px;flex:0 0 auto}
+  .brand b{font-family:"Fraunces";font-weight:600;font-size:1.22rem;letter-spacing:.01em}
+  .brand span{display:block;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:-2px}
+  nav.links{display:flex;align-items:center;gap:28px}
+  nav.links a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem;transition:color .2s}
+  nav.links a:hover{color:var(--ink)}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  @media(max-width:860px){nav.links{display:none}}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:72px 0 84px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(2.7rem,6vw,4.6rem);letter-spacing:-.01em}
+  .hero h1 em{font-style:italic;color:var(--accent-soft)}
+  .hero .lead{color:var(--muted);font-size:1.12rem;max-width:46ch;margin-top:22px}
+  .hero .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:40px;color:var(--muted);font-size:.9rem}
+  .hero .meta b{color:var(--ink);font-weight:600}
+  .hero .meta .dot{color:var(--accent)}
+
+  .plate-wrap{position:relative;display:flex;justify-content:center}
+  .plate{width:min(100%,460px);filter:drop-shadow(0 40px 60px rgba(0,0,0,.55))}
+  .steam{position:absolute;inset:0;pointer-events:none}
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:28px}
+    .plate-wrap{order:-1}
+    .plate{width:min(76%,340px)}
+  }
+
+  /* ---------- Marquee strip ---------- */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(45,25,31,.5)}
+  .strip-inner{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:center;padding:16px 24px;color:var(--muted);font-size:.86rem;letter-spacing:.14em;text-transform:uppercase}
+  .strip-inner span{display:inline-flex;align-items:center;gap:12px}
+  .strip-inner span::before{content:"✦";color:var(--accent);font-size:.7rem}
+
+  /* ---------- Sections ---------- */
+  section{padding:88px 0}
+  .sec-head{max-width:620px;margin-bottom:46px}
+  .sec-head h2{font-size:clamp(2rem,4vw,2.9rem);margin-top:16px}
+  .sec-head p{color:var(--muted);margin-top:16px;font-size:1.05rem}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .about-copy p+p{margin-top:18px}
+  .about-copy .sign{font-family:"Fraunces";font-style:italic;color:var(--accent-soft);font-size:1.3rem;margin-top:26px}
+  .stat-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .stat b{font-family:"Fraunces";font-size:2.3rem;display:block;color:var(--accent-soft);font-variant-numeric:tabular-nums;line-height:1}
+  .stat span{color:var(--muted);font-size:.9rem;display:block;margin-top:8px}
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr;gap:34px}}
+
+  /* Menu */
+  .menu-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+  .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media(max-width:760px){.menu-grid{grid-template-columns:1fr}}
+  .dish{
+    background:linear-gradient(180deg,var(--surface-2),var(--surface));
+    border:1px solid var(--line);border-radius:20px;padding:24px 26px;
+    display:flex;gap:18px;transition:transform .18s ease,border-color .2s ease;
+  }
+  .dish:hover{transform:translateY(-3px);border-color:rgba(232,163,61,.45)}
+  .dish .ic{width:46px;height:46px;flex:0 0 auto;border-radius:12px;background:rgba(232,163,61,.12);display:flex;align-items:center;justify-content:center}
+  .dish-body{flex:1;min-width:0}
+  .dish .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .dish h3{font-size:1.22rem;font-weight:600}
+  .dish .price{font-family:"Fraunces";color:var(--accent-soft);font-weight:600;font-size:1.18rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .dish p{color:var(--muted);font-size:.93rem;margin-top:6px}
+  .tag{display:inline-block;margin-top:12px;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+  .tag.hot{color:var(--chilli);border-color:rgba(198,64,47,.4)}
+  .tag.veg{color:var(--mint);border-color:rgba(155,191,126,.35)}
+
+  .bucket{
+    margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;
+    background:
+      radial-gradient(500px 200px at 90% 0,rgba(198,64,47,.25),transparent 60%),
+      linear-gradient(180deg,var(--surface-2),var(--surface));
+    border:1px solid rgba(232,163,61,.4);border-radius:22px;padding:28px 30px;
+  }
+  .bucket h3{font-size:1.5rem}
+  .bucket p{color:var(--muted);margin-top:6px;max-width:48ch}
+  .bucket .price{font-family:"Fraunces";font-size:2rem;color:var(--accent-soft);font-weight:600}
+
+  /* Why us */
+  .why{background:linear-gradient(180deg,transparent,rgba(45,25,31,.5),transparent)}
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:820px){.feat-grid{grid-template-columns:1fr}}
+  .feat{padding:30px 28px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+  .feat .fi{width:52px;height:52px;margin-bottom:18px}
+  .feat h3{font-size:1.25rem;margin-bottom:10px}
+  .feat p{color:var(--muted);font-size:.96rem}
+
+  /* Testimonials */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:820px){.quotes{grid-template-columns:1fr}}
+  .quote{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px}
+  .stars{color:var(--accent);letter-spacing:3px;font-size:.95rem}
+  .quote p{margin:14px 0 18px;font-size:1.02rem}
+  .quote .who{display:flex;align-items:center;gap:12px}
+  .quote .av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--chilli));display:flex;align-items:center;justify-content:center;font-family:"Fraunces";font-weight:600;color:#2a160a}
+  .quote .who b{font-weight:600;font-size:.95rem}
+  .quote .who span{display:block;color:var(--muted);font-size:.8rem}
+
+  /* Visit / reserve */
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+  @media(max-width:820px){.visit-grid{grid-template-columns:1fr;gap:34px}}
+  .info-row{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .info-row:first-of-type{border-top:1px solid var(--line)}
+  .info-row .ic{width:40px;height:40px;flex:0 0 auto;border-radius:11px;background:rgba(232,163,61,.12);display:flex;align-items:center;justify-content:center}
+  .info-row b{font-weight:600;display:block}
+  .info-row span{color:var(--muted);font-size:.95rem}
+  .info-row a{color:var(--accent-soft);text-decoration:none}
+
+  form.reserve{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow)}
+  form.reserve h3{font-size:1.5rem;margin-bottom:6px}
+  form.reserve .sub{color:var(--muted);font-size:.92rem;margin-bottom:22px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .field input,.field select{
+    width:100%;padding:.8em .9em;border-radius:12px;border:1px solid var(--line);
+    background:var(--surface-2);color:var(--ink);font-family:"Mukta";font-size:1rem;
+  }
+  .field input:focus,.field select:focus{outline:none;border-color:var(--accent)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  form.reserve .btn-primary{width:100%;justify-content:center;margin-top:8px}
+  .ok{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;background:rgba(155,191,126,.12);border:1px solid rgba(155,191,126,.4);color:var(--mint);font-size:.95rem}
+  .ok.show{display:block}
+
+  /* Footer */
+  footer{border-top:1px solid var(--line);padding:46px 0 40px;background:rgba(35,19,24,.6)}
+  .foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+  .foot-grid p{color:var(--muted);font-size:.88rem}
+  .social{display:flex;gap:14px}
+  .social a{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;transition:.2s}
+  .social a:hover{color:var(--accent);border-color:var(--accent)}
+
+  /* steam animation */
+  @keyframes rise{0%{opacity:0;transform:translateY(10px) scaleX(1)}30%{opacity:.5}100%{opacity:0;transform:translateY(-46px) scaleX(1.5)}}
+  .steam path{transform-origin:center;animation:rise 4.5s ease-in-out infinite}
+  .steam path:nth-child(2){animation-delay:1.2s}
+  .steam path:nth-child(3){animation-delay:2.4s}
+  @media (prefers-reduced-motion:reduce){.steam{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Zaara's Biryani home">
+      <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" stroke="#e8a33d" stroke-width="1.5"/>
+        <path d="M11 24c3-6 15-6 18 0" stroke="#e8a33d" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <path d="M9 24h22c0 4-5 7-11 7S9 28 9 24Z" fill="#c6402f"/>
+        <circle cx="20" cy="15" r="2.3" fill="#f3c475"/>
+        <path d="M15 12.5c1-2 2-2 2.5-4M20 11c0-2 .6-3 .6-4.6M25 12.5c-1-2-2-2-2.5-4" stroke="#f3c475" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <span style="line-height:1.05"><b>Zaara's</b><span>Biryani · Chennai</span></span>
+    </a>
+    <nav class="links">
+      <a href="#story">Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#why">Why Us</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#reserve" class="btn btn-primary">Reserve a Table</a>
+    </div>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Chennai's dum biryani house</span>
+      <h1>Slow‑cooked <em>dum</em> biryani, the way Chennai loves it.</h1>
+      <p class="lead">Aged seeraga samba rice, hand‑ground masala and meat marinated overnight, sealed in a heavy handi and cooked on dum until every grain carries the spice. Served hot, on a banana leaf.</p>
+      <div class="cta-row">
+        <a href="#menu" class="btn btn-primary">View the Menu</a>
+        <a href="#reserve" class="btn btn-ghost">Reserve a Table →</a>
+      </div>
+      <div class="meta">
+        <div><b>4.8★</b> <span class="dot">·</span> 2,300+ ratings</div>
+        <div><b>Open today</b> <span class="dot">·</span> 12 noon – 11 pm</div>
+        <div><b>T. Nagar</b> <span class="dot">·</span> Chennai 600017</div>
+      </div>
+    </div>
+
+    <div class="plate-wrap">
+      <!-- Hand-drawn top-view biryani plate -->
+      <svg class="plate" viewBox="0 0 460 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top view of a plate of chicken dum biryani with egg, mint and fried onions">
+        <defs>
+          <radialGradient id="brass" cx="50%" cy="42%" r="60%">
+            <stop offset="0%" stop-color="#6a4a2b"/>
+            <stop offset="70%" stop-color="#4a3220"/>
+            <stop offset="100%" stop-color="#2e2015"/>
+          </radialGradient>
+          <radialGradient id="rim" cx="50%" cy="50%" r="50%">
+            <stop offset="86%" stop-color="transparent"/>
+            <stop offset="92%" stop-color="#e8a33d"/>
+            <stop offset="100%" stop-color="#8a5a24"/>
+          </radialGradient>
+          <radialGradient id="rice" cx="48%" cy="40%" r="62%">
+            <stop offset="0%" stop-color="#f6e4c0"/>
+            <stop offset="55%" stop-color="#eccf96"/>
+            <stop offset="100%" stop-color="#d9ad63"/>
+          </radialGradient>
+          <linearGradient id="saff" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e8a33d"/>
+            <stop offset="100%" stop-color="#c6402f"/>
+          </linearGradient>
+          <pattern id="grains" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+            <ellipse cx="4" cy="5" rx="4.4" ry="1.5" fill="#fff6e4" opacity=".55"/>
+            <ellipse cx="16" cy="14" rx="4.4" ry="1.5" fill="#fbe9c4" opacity=".5"/>
+            <ellipse cx="9" cy="20" rx="4.2" ry="1.4" fill="#f0c56f" opacity=".5"/>
+            <ellipse cx="21" cy="3" rx="3.6" ry="1.3" fill="#e8a33d" opacity=".45"/>
+          </pattern>
+        </defs>
+
+        <!-- plate -->
+        <circle cx="230" cy="230" r="220" fill="url(#brass)"/>
+        <circle cx="230" cy="230" r="220" fill="url(#rim)"/>
+        <circle cx="230" cy="230" r="188" fill="#241318"/>
+        <!-- rice mound -->
+        <circle cx="230" cy="228" r="176" fill="url(#rice)"/>
+        <circle cx="230" cy="228" r="176" fill="url(#grains)"/>
+        <!-- saffron streaks -->
+        <path d="M120 150c40 30 120 40 200 10" stroke="url(#saff)" stroke-width="18" stroke-linecap="round" fill="none" opacity=".55"/>
+        <path d="M110 300c70 24 170 18 240-20" stroke="#e8a33d" stroke-width="14" stroke-linecap="round" fill="none" opacity=".4"/>
+        <path d="M150 230c60 18 130 6 190-24" stroke="#c6402f" stroke-width="10" stroke-linecap="round" fill="none" opacity=".4"/>
+
+        <!-- fried onions -->
+        <g fill="#8a4a1f" opacity=".85">
+          <path d="M175 140c10-6 22-4 28 4-8 2-20 2-28-4Z"/>
+          <path d="M250 165c12-2 22 4 24 12-10-2-20-6-24-12Z"/>
+          <path d="M195 300c10-6 24-6 30 2-9 3-22 3-30-2Z"/>
+          <path d="M280 275c11-3 22 2 25 10-11-1-21-5-25-10Z"/>
+        </g>
+
+        <!-- boiled egg halves -->
+        <g>
+          <ellipse cx="300" cy="300" rx="42" ry="40" fill="#fbf4e3"/>
+          <ellipse cx="300" cy="300" rx="20" ry="19" fill="#f2c14a"/>
+          <ellipse cx="294" cy="294" rx="7" ry="6" fill="#f7d884" opacity=".8"/>
+        </g>
+        <g>
+          <ellipse cx="160" cy="185" rx="40" ry="38" fill="#fbf4e3"/>
+          <ellipse cx="160" cy="185" rx="19" ry="18" fill="#f2c14a"/>
+          <ellipse cx="154" cy="179" rx="6.5" ry="5.5" fill="#f7d884" opacity=".8"/>
+        </g>
+
+        <!-- chicken drumstick -->
+        <g transform="rotate(-18 230 230)">
+          <path d="M210 200c-28 6-44 34-34 60 7 18 30 24 48 16 10-5 15-14 15-24l34 6c10 2 16-6 12-15-3-8-12-11-20-9l-30-6c-2-18-14-32-25-28Z" fill="#8a3b1e"/>
+          <path d="M205 214c-16 6-24 26-16 42 6 12 22 15 33 8" fill="none" stroke="#b25a2c" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+          <path d="M273 254l24 5c6 1 9-3 7-8" fill="none" stroke="#f0ddc0" stroke-width="6" stroke-linecap="round"/>
+        </g>
+
+        <!-- mint leaves -->
+        <g fill="#6f9a52">
+          <path d="M120 250c-14 2-24 14-22 28 14-2 24-14 22-28Z"/>
+          <path d="M330 170c14-2 25 8 25 22-14 0-25-9-25-22Z"/>
+          <path d="M235 330c-8 10-6 24 4 32 8-10 6-24-4-32Z"/>
+        </g>
+        <!-- lime wedge -->
+        <g transform="translate(300,130)">
+          <path d="M0 0a30 30 0 0 1 30 18A30 30 0 0 1 0 0Z" fill="#b7c94a"/>
+          <path d="M3 4a24 24 0 0 1 22 13" stroke="#e7f2a0" stroke-width="3" fill="none"/>
+        </g>
+        <!-- whole spices -->
+        <g fill="#5a3a22">
+          <circle cx="200" cy="245" r="4"/><circle cx="265" cy="210" r="3.4"/>
+          <circle cx="175" cy="285" r="3"/><circle cx="255" cy="320" r="3.6"/>
+          <path d="M215 160l6 10-6 4-6-10Z"/>
+          <path d="M290 230l5 9-6 4-5-9Z"/>
+        </g>
+      </svg>
+
+      <svg class="steam" viewBox="0 0 460 460" aria-hidden="true">
+        <path d="M200 70c-14-18 10-28 0-46 12 16-12 26 0 46Z" fill="#f6e4c0" opacity=".3"/>
+        <path d="M250 60c-14-18 10-28 0-46 12 16-12 26 0 46Z" fill="#f6e4c0" opacity=".25"/>
+        <path d="M225 80c-14-18 10-28 0-46 12 16-12 26 0 46Z" fill="#f6e4c0" opacity=".28"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STRIP ============ -->
+<div class="strip">
+  <div class="strip-inner">
+    <span>Seeraga samba rice</span>
+    <span>Dum sealed with dough</span>
+    <span>Overnight marinade</span>
+    <span>Banana‑leaf service</span>
+    <span>Halal</span>
+  </div>
+</div>
+
+<!-- ============ STORY ============ -->
+<section id="story">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <span class="eyebrow">Our story</span>
+      <h2 style="font-size:clamp(2rem,4vw,2.9rem);margin-top:16px">A family handi, now a Chennai favourite.</h2>
+      <p style="color:var(--muted);margin-top:18px">Zaara's began at a single counter in T. Nagar, cooking biryani the slow way when everyone else had gone quick. One pot, one recipe, sealed with dough and never rushed.</p>
+      <p style="color:var(--muted)">We still grind our own masala every morning, source seeraga samba from Tamil Nadu farms, and marinate overnight in curd and spice. The dum is lit only when the pot is sealed — so the aroma stays where it belongs, in the rice.</p>
+      <div class="sign">— Zaara &amp; the kitchen team</div>
+    </div>
+    <div class="stat-cards">
+      <div class="stat"><b>2014</b><span>Serving Chennai since</span></div>
+      <div class="stat"><b>7</b><span>Biryanis on the dum</span></div>
+      <div class="stat"><b>3 hrs</b><span>Slow‑cooked, every pot</span></div>
+      <div class="stat"><b>100%</b><span>Fresh‑ground masala</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section id="menu" style="padding-top:40px">
+  <div class="wrap">
+    <div class="menu-head">
+      <div>
+        <span class="eyebrow">The menu</span>
+        <h2 style="font-size:clamp(2rem,4vw,2.9rem);margin-top:14px">Straight from the dum</h2>
+      </div>
+      <p style="color:var(--muted);max-width:34ch">Every biryani comes with onion raita, brinjal gravy and a boiled egg. Prices in ₹, inclusive of taxes.</p>
+    </div>
+
+    <div class="menu-grid">
+      <div class="dish">
+        <div class="ic">🍗</div>
+        <div class="dish-body">
+          <div class="top"><h3>Zaara's Special Chicken</h3><span class="price">₹240</span></div>
+          <p>Our signature — overnight‑marinated chicken, layered with saffron rice and birista.</p>
+          <span class="tag">Bestseller</span>
+        </div>
+      </div>
+      <div class="dish">
+        <div class="ic">🥩</div>
+        <div class="dish-body">
+          <div class="top"><h3>Mutton Dum Biryani</h3><span class="price">₹320</span></div>
+          <p>Tender goat on the bone, slow‑cooked three hours until it falls apart.</p>
+          <span class="tag">Chef's pick</span>
+        </div>
+      </div>
+      <div class="dish">
+        <div class="ic">🌶️</div>
+        <div class="dish-body">
+          <div class="top"><h3>Chicken 65 Biryani</h3><span class="price">₹260</span></div>
+          <p>Fiery Chennai‑style 65 folded through the rice. Extra spice, extra crunch.</p>
+          <span class="tag hot">Spicy</span>
+        </div>
+      </div>
+      <div class="dish">
+        <div class="ic">🦐</div>
+        <div class="dish-body">
+          <div class="top"><h3>Prawn Biryani</h3><span class="price">₹340</span></div>
+          <p>Fresh coastal prawns tossed in masala, cooked light so the sea stays in.</p>
+          <span class="tag">Coastal</span>
+        </div>
+      </div>
+      <div class="dish">
+        <div class="ic">🥚</div>
+        <div class="dish-body">
+          <div class="top"><h3>Egg Biryani</h3><span class="price">₹170</span></div>
+          <p>Two spiced boiled eggs, fried onions and that same dum‑cooked rice.</p>
+          <span class="tag">Everyday</span>
+        </div>
+      </div>
+      <div class="dish">
+        <div class="ic">🥦</div>
+        <div class="dish-body">
+          <div class="top"><h3>Veg Dum Biryani</h3><span class="price">₹180</span></div>
+          <p>Garden vegetables, cashew and mint — no shortcuts, full dum treatment.</p>
+          <span class="tag veg">Veg</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bucket">
+      <div>
+        <span class="eyebrow">Family size</span>
+        <h3 style="margin-top:10px">The Zaara's Bucket · serves 4</h3>
+        <p>A full handi of chicken dum biryani with raita, brinjal gravy, bread halwa and four eggs. Made to share.</p>
+      </div>
+      <div style="text-align:right">
+        <div class="price">₹899</div>
+        <a href="#reserve" class="btn btn-primary" style="margin-top:10px">Pre‑order</a>
+      </div>
+    </div>
+
+    <!-- small plates -->
+    <div style="margin-top:56px">
+      <span class="eyebrow">On the side</span>
+      <h2 style="font-size:1.7rem;margin-top:12px;margin-bottom:26px">Starters &amp; sweets</h2>
+      <div class="menu-grid">
+        <div class="dish"><div class="ic">🍗</div><div class="dish-body"><div class="top"><h3>Chicken 65</h3><span class="price">₹180</span></div><p>Crisp, curry‑leaf tossed, the Chennai classic.</p></div></div>
+        <div class="dish"><div class="ic">🐟</div><div class="dish-body"><div class="top"><h3>Apollo Fish</h3><span class="price">₹220</span></div><p>Boneless fish in a tangy red masala.</p></div></div>
+        <div class="dish"><div class="ic">🧆</div><div class="dish-body"><div class="top"><h3>Mutton Chukka</h3><span class="price">₹260</span></div><p>Dry‑fried pepper mutton, slow and dark.</p></div></div>
+        <div class="dish"><div class="ic">🍮</div><div class="dish-body"><div class="top"><h3>Bread Halwa &amp; Jigarthanda</h3><span class="price">₹90+</span></div><p>Ghee‑rich halwa, and the cool Madurai classic.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section id="why" class="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Why Zaara's</span>
+      <h2>What goes into every grain</h2>
+      <p>No central kitchen, no reheated pots. Each handi is marinated, layered and sealed the same day it is served.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <svg class="fi" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="8" y="22" width="32" height="14" rx="7" fill="#2d191f" stroke="#e8a33d" stroke-width="1.6"/><path d="M14 22c0-8 20-8 20 0" stroke="#e8a33d" stroke-width="1.6"/><path d="M24 14c0-4-3-5-3-8M19 15c0-3 2-4 2-6M29 15c0-3-2-4-2-6" stroke="#f3c475" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <h3>Sealed dum, always</h3>
+        <p>The handi is closed with dough so the steam cooks the rice in its own aroma. Opened only at your table.</p>
+      </div>
+      <div class="feat">
+        <svg class="fi" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M12 34c4-12 20-12 24 0" stroke="#e8a33d" stroke-width="1.6"/><ellipse cx="18" cy="20" rx="5" ry="2" fill="#f3c475"/><ellipse cx="28" cy="16" rx="5" ry="2" fill="#f3c475"/><ellipse cx="24" cy="24" rx="5" ry="2" fill="#e8a33d"/></svg>
+        <h3>Seeraga samba rice</h3>
+        <p>The tiny, fragrant Tamil Nadu grain that soaks up spice better than any long‑grain basmati.</p>
+      </div>
+      <div class="feat">
+        <svg class="fi" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="14" stroke="#e8a33d" stroke-width="1.6"/><path d="M24 10v28M10 24h28" stroke="#c6402f" stroke-width="1.4"/><circle cx="24" cy="24" r="4" fill="#f3c475"/></svg>
+        <h3>Ground fresh daily</h3>
+        <p>Whole spices roasted and stone‑ground each morning. Nothing from a packet, nothing from yesterday.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Loved in Chennai</span>
+      <h2>What regulars say</h2>
+    </div>
+    <div class="quotes">
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>"The mutton falls off the bone and the rice actually tastes of the masala, not just colour. Best in T. Nagar, easily."</p>
+        <div class="who"><div class="av">AR</div><div><b>Arun R.</b><span>Local Guide · 48 reviews</span></div></div>
+      </div>
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>"Ordered the bucket for a family lunch. Came hot, sealed, smelling incredible. Everyone went back for seconds."</p>
+        <div class="who"><div class="av">PS</div><div><b>Priya S.</b><span>Anna Nagar</span></div></div>
+      </div>
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>"That Chicken 65 biryani is no joke — proper Chennai heat. Jigarthanda after to cool down. Perfect combo."</p>
+        <div class="who"><div class="av">MK</div><div><b>Mohammed K.</b><span>Regular since 2016</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT / RESERVE ============ -->
+<section id="visit" class="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Visit us</span>
+      <h2>Come for the biryani, stay for the pot</h2>
+    </div>
+    <div class="visit-grid">
+      <div>
+        <div class="info-row">
+          <div class="ic">📍</div>
+          <div><b>Address</b><span>42, Usman Road, T. Nagar, Chennai, Tamil Nadu 600017</span></div>
+        </div>
+        <div class="info-row">
+          <div class="ic">🕑</div>
+          <div><b>Hours</b><span>Every day · 12:00 noon – 11:00 pm</span></div>
+        </div>
+        <div class="info-row">
+          <div class="ic">📞</div>
+          <div><b>Call to order</b><span><a href="tel:+914400000000">+91 44 0000 0000</a> · also on Swiggy &amp; Zomato</span></div>
+        </div>
+        <div class="info-row">
+          <div class="ic">✉️</div>
+          <div><b>Bulk &amp; catering</b><span><a href="mailto:hello@zaarasbiryani.in">hello@zaarasbiryani.in</a></span></div>
+        </div>
+
+        <!-- simple stylised map -->
+        <svg viewBox="0 0 520 240" style="width:100%;margin-top:24px;border:1px solid var(--line);border-radius:18px;background:#20121a" role="img" aria-label="Stylised map showing Zaara's Biryani on Usman Road, T. Nagar">
+          <g stroke="#3a2630" stroke-width="2" fill="none">
+            <path d="M0 70h520M0 160h520M120 0v240M330 0v240"/>
+            <path d="M0 30L200 240M520 40L300 240" opacity=".5"/>
+          </g>
+          <rect x="60" y="100" width="90" height="50" rx="6" fill="#2d191f"/>
+          <rect x="360" y="80" width="80" height="60" rx="6" fill="#2d191f"/>
+          <rect x="180" y="20" width="110" height="36" rx="6" fill="#2d191f"/>
+          <text x="20" y="55" fill="#8a6b57" font-family="Mukta" font-size="13">Usman Road</text>
+          <g transform="translate(300,150)">
+            <path d="M0 0c-16-20-26-30-26-46a26 26 0 0 1 52 0c0 16-10 26-26 46Z" fill="#c6402f"/>
+            <circle cx="0" cy="-46" r="11" fill="#f3c475"/>
+          </g>
+          <text x="316" y="112" fill="#f7ede1" font-family="Fraunces" font-size="16">Zaara's</text>
+        </svg>
+      </div>
+
+      <!-- reservation form -->
+      <form class="reserve" id="reserveForm" novalidate>
+        <span class="eyebrow">Reserve</span>
+        <h3 style="margin-top:12px">Book a table</h3>
+        <p class="sub">Tell us when you're coming and we'll keep a table and a fresh pot ready. We'll call to confirm.</p>
+        <div class="field">
+          <label for="r-name">Name</label>
+          <input id="r-name" name="name" type="text" placeholder="Your name" required />
+        </div>
+        <div class="field">
+          <label for="r-phone">Phone</label>
+          <input id="r-phone" name="phone" type="tel" placeholder="+91 " required />
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="r-date">Date</label>
+            <input id="r-date" name="date" type="date" required />
+          </div>
+          <div class="field">
+            <label for="r-time">Time</label>
+            <input id="r-time" name="time" type="time" value="20:00" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="r-guests">Guests</label>
+          <select id="r-guests" name="guests">
+            <option>2 people</option>
+            <option>3 people</option>
+            <option selected>4 people</option>
+            <option>5 people</option>
+            <option>6 people</option>
+            <option>7+ (large group)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Request Table</button>
+        <div class="ok" id="okMsg">Thank you! Your table request is noted — we'll call you shortly to confirm.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap foot-grid">
+    <div style="display:flex;align-items:center;gap:12px">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="19" stroke="#e8a33d" stroke-width="1.5"/><path d="M9 24h22c0 4-5 7-11 7S9 28 9 24Z" fill="#c6402f"/><circle cx="20" cy="15" r="2.3" fill="#f3c475"/></svg>
+      <div>
+        <b style="font-family:Fraunces;font-size:1.1rem">Zaara's Biryani</b>
+        <p>Dum‑cooked in Chennai since 2014.</p>
+      </div>
+    </div>
+    <div class="social">
+      <a href="#visit" aria-label="Instagram">◎</a>
+      <a href="#visit" aria-label="Facebook">f</a>
+      <a href="#visit" aria-label="WhatsApp">✆</a>
+    </div>
+    <p>© 2026 Zaara's Biryani · T. Nagar, Chennai · All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  // set reservation date default to today, min today
+  (function(){
+    var d=document.getElementById('r-date');
+    if(d){var t=new Date();t.setMinutes(t.getMinutes()-t.getTimezoneOffset());var iso=t.toISOString().slice(0,10);d.value=iso;d.min=iso;}
+  })();
+  document.getElementById('reserveForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!this.checkValidity()){this.reportValidity();return;}
+    var ok=document.getElementById('okMsg');
+    ok.classList.add('show');
+    ok.scrollIntoView({behavior:'smooth',block:'nearest'});
+    this.querySelector('button[type=submit]').textContent='Request sent ✓';
+  });
+</script>
+
+<!-- persist typed form values across live updates -->
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
