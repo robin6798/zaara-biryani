@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Zaara's Biryani</title>
-<meta name="claude:search" content="Website for Zaara's Biryani, a Hyderabadi and Chennai-style dum biryani restaurant on Woods Road, Anna Salai, Chennai. Visitors browse the biryani and tandoori menu, see real ratings, get the address, phone and hours, and request a table. Warm dark spice-toned restaurant landing page / food menu." />
+<title>Zaara Biryani</title>
+<meta name="claude:search" content="Website for Zaara Biryani, a Hyderabadi and Chennai-style dum biryani restaurant on Woods Road, Anna Salai, Chennai. Visitors browse the biryani and tandoori menu, see real ratings, get the address, phone and hours, and request a table. Warm dark spice-toned restaurant landing page / food menu." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -149,6 +149,15 @@
   .tag.hot{color:var(--chilli);border-color:rgba(198,64,47,.4)}
   .tag.veg{color:var(--mint);border-color:rgba(155,191,126,.35)}
   .menu-note{margin-top:22px;color:var(--muted);font-size:.86rem;font-style:italic}
+  .full-menu{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 36px;margin-top:44px}
+  @media(max-width:820px){.full-menu{grid-template-columns:1fr}}
+  .mcat+.mcat{margin-top:26px}
+  .mcat h3{font-family:"Fraunces";font-weight:600;font-size:1.1rem;color:var(--accent-soft);margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .mrow{display:flex;align-items:baseline;gap:8px;padding:7px 0;font-size:.95rem}
+  .mrow .nm{color:var(--ink)}
+  .mrow .nm small{color:var(--muted);font-size:.78rem;margin-left:4px}
+  .mrow .lead{flex:1;border-bottom:1px dotted rgba(232,163,61,.28);min-width:14px;transform:translateY(-4px)}
+  .mrow .pr{color:var(--accent-soft);font-family:"Fraunces";font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 
   .bucket{
     margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;
@@ -231,7 +240,7 @@
 <!-- ============ NAV ============ -->
 <header class="nav">
   <div class="nav-inner">
-    <a class="brand" href="#top" aria-label="Zaara's Biryani home">
+    <a class="brand" href="#top" aria-label="Zaara Biryani home">
       <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <circle cx="20" cy="20" r="19" stroke="#e8a33d" stroke-width="1.5"/>
         <path d="M11 24c3-6 15-6 18 0" stroke="#e8a33d" stroke-width="1.6" fill="none" stroke-linecap="round"/>
@@ -239,7 +248,7 @@
         <circle cx="20" cy="15" r="2.3" fill="#f3c475"/>
         <path d="M15 12.5c1-2 2-2 2.5-4M20 11c0-2 .6-3 .6-4.6M25 12.5c-1-2-2-2-2.5-4" stroke="#f3c475" stroke-width="1.2" stroke-linecap="round"/>
       </svg>
-      <span style="line-height:1.05"><b>Zaara's</b><span>Biryani · Chennai</span></span>
+      <span style="line-height:1.05"><b>Zaara</b><span>Biryani · Chennai</span></span>
     </a>
     <nav class="links">
       <a href="#story">Story</a>
@@ -453,9 +462,9 @@
     <div class="about-copy">
       <span class="eyebrow">Our story</span>
       <h2 style="font-size:clamp(2rem,4vw,2.9rem);margin-top:16px">A Woods Road favourite for real dum biryani.</h2>
-      <p style="color:var(--muted);margin-top:18px">Zaara's brings the flavours of Hyderabad to Anna Salai — biryani cooked the slow way, on dum, so the aroma settles into every grain. Alongside it, smoky dum tandoori and hot Iranian chai.</p>
+      <p style="color:var(--muted);margin-top:18px">Zaara brings the flavours of Hyderabad to Anna Salai — biryani cooked the slow way, on dum, so the aroma settles into every grain. Alongside it, smoky dum tandoori and hot Iranian chai.</p>
       <p style="color:var(--muted)">Come up to the rooftop for a plate of our signature chicken dum biryani, tender and generous, the way regulars across Chennai have come to love it.</p>
-      <div class="sign">— The Zaara's kitchen, Woods Road</div>
+      <div class="sign">— The Zaara Biryani kitchen, Woods Road</div>
     </div>
     <div class="stat-cards">
       <div class="stat"><b>4.2★</b><span>Rated on Zomato</span></div>
@@ -474,84 +483,85 @@
         <span class="eyebrow">The menu</span>
         <h2 style="font-size:clamp(2rem,4vw,2.9rem);margin-top:14px">Straight from the dum</h2>
       </div>
-      <p style="color:var(--muted);max-width:34ch">Hyderabadi and Chennai‑style biryani, tandoori and starters. Prices in ₹.</p>
+      <p style="color:var(--muted);max-width:34ch">Live prices from our Zomato order menu. Also on Swiggy — or call to order.</p>
     </div>
 
     <div class="menu-grid">
       <div class="dish">
         <div class="ic">🍗</div>
         <div class="dish-body">
-          <div class="top"><h3>Hyderabadi Chicken Dum Biryani</h3><span class="price">₹220</span></div>
-          <p>Our signature — marinated chicken layered with long‑grain rice, saffron and birista, sealed and cooked on dum.</p>
+          <div class="top"><h3>Hyderabadi Chicken Dum Biryani</h3><span class="price">₹242</span></div>
+          <p>Serves 1 · fragrant Hyderabadi‑style chicken biryani cooked on dum with saffron.</p>
           <span class="tag">Bestseller</span>
         </div>
       </div>
       <div class="dish">
-        <div class="ic">🥩</div>
+        <div class="ic">🍚</div>
         <div class="dish-body">
-          <div class="top"><h3>Mutton Dum Biryani</h3><span class="price">₹300</span></div>
-          <p>Tender mutton on the bone, slow‑cooked until it falls apart in the rice.</p>
-          <span class="tag">Chef's pick</span>
-        </div>
-      </div>
-      <div class="dish">
-        <div class="ic">🌶️</div>
-        <div class="dish-body">
-          <div class="top"><h3>Chicken 65 Biryani</h3><span class="price">₹240</span></div>
-          <p>Chennai‑style 65 folded through the biryani — extra spice, extra crunch.</p>
-          <span class="tag hot">Spicy</span>
-        </div>
-      </div>
-      <div class="dish">
-        <div class="ic">🍢</div>
-        <div class="dish-body">
-          <div class="top"><h3>Dum Tandoori Platter</h3><span class="price">₹260</span></div>
-          <p>Smoky clay‑oven kebabs and tandoori chicken, charred and juicy.</p>
-          <span class="tag">Tandoor</span>
-        </div>
-      </div>
-      <div class="dish">
-        <div class="ic">🥚</div>
-        <div class="dish-body">
-          <div class="top"><h3>Egg Biryani</h3><span class="price">₹160</span></div>
-          <p>Spiced boiled eggs, fried onions and that same dum‑cooked rice.</p>
-          <span class="tag">Everyday</span>
-        </div>
-      </div>
-      <div class="dish">
-        <div class="ic">🥦</div>
-        <div class="dish-body">
-          <div class="top"><h3>Veg Dum Biryani</h3><span class="price">₹180</span></div>
-          <p>Garden vegetables, cashew and mint — full dum treatment, no shortcuts.</p>
-          <span class="tag veg">Veg</span>
+          <div class="top"><h3>Plain Biryani (Khuska)</h3><span class="price">₹125</span></div>
+          <p>Our dum‑cooked biryani rice on its own — fragrant and light.</p>
+          <span class="tag">Customizable</span>
         </div>
       </div>
     </div>
 
     <div class="bucket">
       <div>
-        <span class="eyebrow">Served hot</span>
-        <h3 style="margin-top:10px">Family Pack · serves 4</h3>
-        <p>A generous pack of chicken dum biryani with raita, gravy and boiled eggs. Made to share — great for the rooftop.</p>
+        <span class="eyebrow">Family size · 1 kg</span>
+        <h3 style="margin-top:10px">Chicken Bucket Biryani</h3>
+        <p>A full kilo, with onion raita, brinjal chutney and special bread halwa. Made to share.</p>
       </div>
       <div style="text-align:right">
-        <div class="price">₹799</div>
+        <div class="price">₹1550</div>
         <a href="#reserve" class="btn btn-primary" style="margin-top:10px">Pre‑order</a>
       </div>
     </div>
 
-    <!-- small plates -->
-    <div style="margin-top:56px">
-      <span class="eyebrow">On the side</span>
-      <h2 style="font-size:1.7rem;margin-top:12px;margin-bottom:26px">Starters, chai &amp; sweets</h2>
-      <div class="menu-grid">
-        <div class="dish"><div class="ic">🍗</div><div class="dish-body"><div class="top"><h3>Chicken 65</h3><span class="price">₹180</span></div><p>Crisp, curry‑leaf tossed, the Chennai classic.</p></div></div>
-        <div class="dish"><div class="ic">🍗</div><div class="dish-body"><div class="top"><h3>Chicken Fried Rice</h3><span class="price">₹240</span></div><p>Indo‑Chinese favourite, wok‑tossed and hot.</p></div></div>
-        <div class="dish"><div class="ic">🍵</div><div class="dish-body"><div class="top"><h3>Iranian Chai</h3><span class="price">₹40</span></div><p>Rich, milky and slow‑brewed — the perfect finish.</p></div></div>
-        <div class="dish"><div class="ic">🍮</div><div class="dish-body"><div class="top"><h3>Dessert of the day</h3><span class="price">₹90</span></div><p>Ask your server for today's sweet.</p></div></div>
+    <!-- full menu by category -->
+    <div class="full-menu">
+      <div class="mcol">
+        <div class="mcat">
+          <h3>Starters</h3>
+          <div class="mrow"><span class="nm">Hyderabadi Dum Tandoori</span><span class="lead"></span><span class="pr">₹280</span></div>
+          <div class="mrow"><span class="nm">Al Faham Chicken</span><span class="lead"></span><span class="pr">₹400</span></div>
+          <div class="mrow"><span class="nm">Pepper Barbecue Chicken</span><span class="lead"></span><span class="pr">₹400</span></div>
+          <div class="mrow"><span class="nm">Saucy Chicken Lollipop</span><span class="lead"></span><span class="pr">₹275</span></div>
+          <div class="mrow"><span class="nm">Chicken Lollipop Dry</span><span class="lead"></span><span class="pr">₹250</span></div>
+        </div>
       </div>
-      <p class="menu-note">Dishes and prices are indicative — check Zomato or Swiggy, or call us, for the full live menu and today's rates.</p>
+      <div class="mcol">
+        <div class="mcat">
+          <h3>Chinese</h3>
+          <div class="mrow"><span class="nm">Chicken Fried Rice</span><span class="lead"></span><span class="pr">₹240</span></div>
+          <div class="mrow"><span class="nm">Chicken Noodles</span><span class="lead"></span><span class="pr">₹240</span></div>
+          <div class="mrow"><span class="nm">Egg Fried Rice</span><span class="lead"></span><span class="pr">₹220</span></div>
+          <div class="mrow"><span class="nm">Chicken Schezwan Fried Rice</span><span class="lead"></span><span class="pr">₹260</span></div>
+          <div class="mrow"><span class="nm">Chicken Schezwan Noodles</span><span class="lead"></span><span class="pr">₹260</span></div>
+          <div class="mrow"><span class="nm">Chilli Chicken</span><span class="lead"></span><span class="pr">₹275</span></div>
+          <div class="mrow"><span class="nm">Dragon Chicken</span><span class="lead"></span><span class="pr">₹275</span></div>
+          <div class="mrow"><span class="nm">Chicken Manchurian</span><span class="lead"></span><span class="pr">₹350</span></div>
+        </div>
+      </div>
+      <div class="mcol">
+        <div class="mcat">
+          <h3>Bread</h3>
+          <div class="mrow"><span class="nm">Nool Parotta</span><span class="lead"></span><span class="pr">₹30</span></div>
+          <div class="mrow"><span class="nm">Wheat Parotta</span><span class="lead"></span><span class="pr">₹40</span></div>
+        </div>
+        <div class="mcat">
+          <h3>Desserts</h3>
+          <div class="mrow"><span class="nm">SPL Bread Halwa <small>250 ml</small></span><span class="lead"></span><span class="pr">₹125</span></div>
+          <div class="mrow"><span class="nm">SPL Bread Halwa <small>500 ml</small></span><span class="lead"></span><span class="pr">₹250</span></div>
+          <div class="mrow"><span class="nm">Shahi Phirni</span><span class="lead"></span><span class="pr">₹225</span></div>
+        </div>
+        <div class="mcat">
+          <h3>Combos</h3>
+          <div class="mrow"><span class="nm">Chicken Fried Rice Combo</span><span class="lead"></span><span class="pr">₹350</span></div>
+          <div class="mrow"><span class="nm">Chicken Noodles Combo</span><span class="lead"></span><span class="pr">₹350</span></div>
+        </div>
+      </div>
     </div>
+    <p class="menu-note">Prices from Zaara Biryani's Zomato order menu (Woods Road), December 2026. Check Zomato or Swiggy for the latest.</p>
   </div>
 </section>
 
@@ -559,7 +569,7 @@
 <section id="why" class="why">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Why Zaara's</span>
+      <span class="eyebrow">Why Zaara</span>
       <h2>What brings Chennai back</h2>
       <p>Honest dum cooking, generous plates and a rooftop to enjoy them on.</p>
     </div>
@@ -655,7 +665,7 @@
         </div>
 
         <!-- simple stylised map -->
-        <svg viewBox="0 0 520 240" style="width:100%;margin-top:24px;border:1px solid var(--line);border-radius:18px;background:#20121a" role="img" aria-label="Stylised map showing Zaara's Biryani on Woods Road, Anna Salai, Chennai">
+        <svg viewBox="0 0 520 240" style="width:100%;margin-top:24px;border:1px solid var(--line);border-radius:18px;background:#20121a" role="img" aria-label="Stylised map showing Zaara Biryani on Woods Road, Anna Salai, Chennai">
           <g stroke="#3a2630" stroke-width="2" fill="none">
             <path d="M0 70h520M0 160h520M120 0v240M330 0v240"/>
             <path d="M0 30L200 240M520 40L300 240" opacity=".5"/>
@@ -668,7 +678,7 @@
             <path d="M0 0c-16-20-26-30-26-46a26 26 0 0 1 52 0c0 16-10 26-26 46Z" fill="#c6402f"/>
             <circle cx="0" cy="-46" r="11" fill="#f3c475"/>
           </g>
-          <text x="316" y="112" fill="#f7ede1" font-family="Fraunces" font-size="16">Zaara's</text>
+          <text x="316" y="112" fill="#f7ede1" font-family="Fraunces" font-size="16">Zaara</text>
         </svg>
       </div>
 
@@ -719,7 +729,7 @@
     <div style="display:flex;align-items:center;gap:12px">
       <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="19" stroke="#e8a33d" stroke-width="1.5"/><path d="M9 24h22c0 4-5 7-11 7S9 28 9 24Z" fill="#c6402f"/><circle cx="20" cy="15" r="2.3" fill="#f3c475"/></svg>
       <div>
-        <b style="font-family:Fraunces;font-size:1.1rem">Zaara's Biryani</b>
+        <b style="font-family:Fraunces;font-size:1.1rem">Zaara Biryani</b>
         <p>Woods Road, Anna Salai, Chennai · 080721 06606</p>
       </div>
     </div>
@@ -728,7 +738,7 @@
       <a href="https://www.zomato.com/chennai/restaurants?q=Zaara%20Biryani" aria-label="Zomato" target="_blank" rel="noopener">Z</a>
       <a href="tel:08072106606" aria-label="Call">✆</a>
     </div>
-    <p>© 2026 Zaara's Biryani · Woods Road, Anna Salai, Chennai 600002</p>
+    <p>© 2026 Zaara Biryani · Woods Road, Anna Salai, Chennai 600002</p>
   </div>
 </footer>
 
