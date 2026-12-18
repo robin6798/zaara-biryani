@@ -211,7 +211,7 @@
   .info-row a{color:var(--accent-soft);text-decoration:none}
   .visit-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 
-  form.reserve{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow)}
+  form.reserve{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow);scroll-margin-top:96px}
   form.reserve h3{font-size:1.5rem;margin-bottom:6px}
   form.reserve .sub{color:var(--muted);font-size:.92rem;margin-bottom:22px}
   .field{margin-bottom:16px}
@@ -699,7 +699,7 @@
       </div>
 
       <!-- reservation form -->
-      <form class="reserve" id="reserveForm" novalidate>
+      <form class="reserve" id="reserve" novalidate>
         <span class="eyebrow">Reserve</span>
         <h3 style="margin-top:12px">Book a table</h3>
         <p class="sub">Tell us when you're coming and we'll keep a rooftop table ready. We'll call to confirm.</p>
@@ -779,7 +779,7 @@
     var d=document.getElementById('r-date');
     if(d){var t=new Date();t.setMinutes(t.getMinutes()-t.getTimezoneOffset());var iso=t.toISOString().slice(0,10);d.value=iso;d.min=iso;}
   })();
-  document.getElementById('reserveForm').addEventListener('submit',function(e){
+  document.getElementById('reserve').addEventListener('submit',function(e){
     e.preventDefault();
     if(!this.checkValidity()){this.reportValidity();return;}
     var ok=document.getElementById('okMsg');
